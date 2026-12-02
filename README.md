@@ -8,6 +8,7 @@ Travaux pratiques du cours de Deep Learning, 5e année, ELISA Aerospace. Chaque 
 |---|---|---|
 | [TP CNN](#tp-cnn--ouvrir-la-boîte-noire-dun-réseau-convolutif) | Ouvrir la boîte noire d'un réseau convolutif | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ArtificialIntelligenceModules/DeepLearning-2026-2027/blob/main/TP_CNN/TP_CNN_2026.ipynb) |
 | [TP RNN](#tp-rnn--où-sera-lavion-dans-2-minutes-) | Où sera l'avion dans 2 minutes ? Prédire des trajectoires réelles avec des réseaux récurrents | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ArtificialIntelligenceModules/DeepLearning-2026-2027/blob/main/TP_RNN/TP_RNN_2026.ipynb) |
+| [TP Transformer](#tp-transformer--du-hub-à-vos-données--trier-les-tweets-des-passagers) | Du Hub à vos données : trier les tweets des passagers avec un Transformer pré-entraîné | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ArtificialIntelligenceModules/DeepLearning-2026-2027/blob/main/TP_Transformer/TP_Transformer_2026.ipynb) |
 
 **Pour chaque TP**
 1. Cliquez sur le bouton **Open in Colab** du TP.
@@ -44,6 +45,21 @@ Ce TP apprend à des réseaux récurrents à prédire la position d'un avion 2 m
 | `fond_large.jpg`, `fond_zoom.jpg` : photographies aériennes IGN autour de l'aéroport | toutes les cartes |
 | `secours/` : poids déjà entraînés, si Colab est trop lent | 2, 3, 4 |
 
+## TP Transformer · Du Hub à vos données : trier les tweets des passagers
+
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ArtificialIntelligenceModules/DeepLearning-2026-2027/blob/main/TP_Transformer/TP_Transformer_2026.ipynb)
+
+Ce TP apprend à réutiliser un Transformer pré-entraîné, sur 14 424 tweets envoyés à six compagnies aériennes américaines. Il cherche un modèle sur le Hub Hugging Face et lit sa fiche, ouvre le tokenizer, puis fine-tune DistilBERT pour reconnaître la raison d'une plainte. Au bloc 4, vous choisissez votre propre modèle et repartez avec une recette de fine-tuning à réutiliser dans votre projet. Chaque binôme a ses propres réglages : entrez votre numéro de binôme à la cellule 0.3.
+
+Ce sont de vrais tweets de passagers mécontents : certains sont grossiers.
+
+**Travailler hors ligne ou sans Colab** : téléchargez [`TP_Transformer_2026.zip`](https://github.com/ArtificialIntelligenceModules/DeepLearning-2026-2027/releases/download/tp-transformer/TP_Transformer_2026.zip) (environ 2 Mo). Il contient le notebook et le dossier `data/`. Les modèles, eux, sont téléchargés depuis le Hub Hugging Face pendant le TP : il faut une connexion Internet.
+
+| Contenu de `data/` | Utilisé au bloc |
+|---|---|
+| `tweets.csv` : les tweets nettoyés, avec compagnie, sentiment, raison de la plainte, accord des annotateurs et découpage réserve / validation / test | tous |
+| `secours/resultats.json` : résultats des entraînements déjà calculés, si Colab est trop lent | 3 |
+
 ## Crédits
 
 **TP CNN**
@@ -55,3 +71,7 @@ Ce TP apprend à des réseaux récurrents à prédire la position d'un avion 2 m
 **TP RNN**
 - Trajectoires : X. Olive et L. Basora (2019), *Reference data sets for detection and identification of significant events in historical aircraft trajectory data*, figshare, [doi:10.6084/m9.figshare.11406735](https://doi.org/10.6084/m9.figshare.11406735), licence MIT. Données ADS-B d'origine : [The OpenSky Network](https://opensky-network.org).
 - Fonds de carte : photographies aériennes [IGN](https://geoservices.ign.fr), Licence Ouverte Etalab 2.0.
+
+**TP Transformer**
+- Tweets : *Twitter US Airline Sentiment*, CrowdFlower (Figure Eight), 2015, licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), via la copie Hugging Face [`osanseviero/twitter-airline-sentiment`](https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment). Version modifiée pour le TP (textes corrigés, données personnelles des auteurs retirées, raisons regroupées en 6 classes), distribuée sous la même licence pour un usage pédagogique non commercial.
+- Modèles : téléchargés depuis le [Hub Hugging Face](https://huggingface.co) pendant le TP, chacun sous la licence indiquée sur sa fiche, notamment [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased) (Apache 2.0), [twitter-roberta-base-sentiment-latest](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest) de Cardiff NLP (CC BY 4.0) et [deberta-v3-base-zeroshot-v2.0](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0) de Moritz Laurer (MIT).
